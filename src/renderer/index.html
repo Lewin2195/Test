@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notely</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar: search, note list -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-logo">📝</span>
+          <span class="brand-name">Notely</span>
+        </div>
+        <button id="themeToggle" class="icon-btn" title="Design wechseln" aria-label="Design wechseln">🌙</button>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="text" placeholder="Suchen … (Strg+F)" autocomplete="off" spellcheck="false">
+      </div>
+
+      <button id="newNoteBtn" class="btn btn-primary">＋ Neue Notiz</button>
+
+      <ul id="notesList" class="notes-list"></ul>
+
+      <div class="sidebar-footer">
+        <span id="notesCount">0 Notizen</span>
+      </div>
+    </aside>
+
+    <!-- Main area: empty state or editor -->
+    <main class="main">
+
+      <section id="emptyState" class="empty-state hidden">
+        <div class="empty-card">
+          <div class="empty-emoji">🗒️</div>
+          <h1>Willkommen bei Notely</h1>
+          <p>Deine Gedanken, sicher abgelegt.<br>Erstelle deine erste Notiz, um loszulegen.</p>
+          <button id="emptyNewBtn" class="btn btn-primary">＋ Erste Notiz erstellen</button>
+          <p class="empty-hint">Tipp: <kbd>Strg</kbd>+<kbd>N</kbd> legt jederzeit eine neue Notiz an.</p>
+        </div>
+      </section>
+
+      <section id="editorPane" class="editor hidden">
+        <div class="editor-toolbar">
+          <span id="saveStatus" class="save-status" data-state="saved"></span>
+          <div class="toolbar-actions">
+            <button id="pinBtn" class="btn btn-ghost">📌 Anheften</button>
+            <button id="exportBtn" class="btn btn-ghost" title="Als Markdown-Datei exportieren (Strg+E)">⤓ Export</button>
+            <button id="deleteBtn" class="btn btn-danger-ghost">🗑 Löschen</button>
+          </div>
+        </div>
+
+        <input id="titleInput" class="title-input" type="text" placeholder="Titel …" autocomplete="off" spellcheck="true">
+        <textarea id="contentInput" class="content-input" placeholder="Schreib los …" spellcheck="true"></textarea>
+
+        <div class="editor-footer">
+          <span id="metaInfo" class="meta-info"></span>
+          <span id="wordCount" class="word-count"></span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

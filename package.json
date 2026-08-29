@@ -1,0 +1,37 @@
+{
+  "name": "notely",
+  "productName": "Notely",
+  "version": "1.0.0",
+  "description": "Eine schlanke Desktop-Notizen-App auf Basis von Electron.",
+  "main": "src/main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --devtools",
+    "test": "node scripts/smoke-test.js"
+  },
+  "devDependencies": {
+    "electron": "^44.0.0"
+  },
+  "build": {
+    "appId": "com.notely.app",
+    "productName": "Notely",
+    "files": [
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "assets/icon.png"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Utility",
+      "icon": "assets/icon.png"
+    }
+  }
+}
